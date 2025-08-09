@@ -1,0 +1,203 @@
+:root {
+  --bg-1: #0a0d1a;
+  --bg-2: #0f1225;
+  --text-primary: #e8ecff;
+  --text-secondary: #a7b1d9;
+  --accent-1: #ff4bff;
+  --accent-2: #4bb8ff;
+  --accent-3: #ffb84b;
+  --shadow-strong: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text-primary);
+  background:
+    radial-gradient(1200px 900px at 20% 10%, rgba(255, 75, 255, 0.08), transparent 60%),
+    radial-gradient(1000px 800px at 80% 15%, rgba(75, 184, 255, 0.08), transparent 60%),
+    radial-gradient(900px 700px at 30% 85%, rgba(255, 184, 75, 0.08), transparent 60%),
+    linear-gradient(120deg, var(--bg-2) 0%, var(--bg-1) 100%);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  overflow-x: hidden;
+}
+
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  gap: 20px;
+  padding: 5vh 24px 8vh;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: clamp(42px, 7vw, 92px);
+}
+
+h1 .hello {
+  display: block;
+  opacity: 0.9;
+}
+
+h1 .brand {
+  display: block;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 28px rgba(255, 75, 255, 0.18));
+}
+
+.tagline {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: clamp(16px, 2.2vw, 20px);
+}
+
+.cta {
+  margin-top: 22px;
+  display: inline-flex;
+  gap: 14px;
+}
+
+.btn {
+  --btn-bg: rgba(255, 255, 255, 0.06);
+  --btn-border: rgba(255, 255, 255, 0.18);
+  --btn-glow: rgba(75, 184, 255, 0.35);
+  padding: 12px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  backdrop-filter: saturate(140%) blur(8px);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.06) inset, 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.12) inset, 0 16px 36px rgba(0, 0, 0, 0.35), 0 0 35px var(--btn-glow);
+}
+
+.btn--primary {
+  --btn-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+  --btn-border: rgba(255, 255, 255, 0.28);
+  --btn-glow: rgba(255, 75, 255, 0.45);
+}
+
+.btn--ghost {
+  --btn-bg: rgba(255, 255, 255, 0.04);
+}
+
+.foot {
+  position: fixed;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 1;
+  color: rgba(232, 236, 255, 0.6);
+  font-size: 12px;
+}
+
+/* Animated CSS art */
+.art {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Glowing gradient orbs */
+.orb {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  filter: blur(50px) saturate(120%);
+  opacity: 0.65;
+  mix-blend-mode: screen;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  animation: spin 60s linear infinite;
+}
+
+.orb--one {
+  top: -15vmax;
+  left: -10vmax;
+  background: conic-gradient(from 0deg, rgba(255, 75, 255, 0.7), rgba(75, 184, 255, 0.6), rgba(255, 184, 75, 0.7), rgba(255, 75, 255, 0.7));
+}
+
+.orb--two {
+  bottom: -20vmax;
+  right: -15vmax;
+  width: 80vmax;
+  height: 80vmax;
+  background: conic-gradient(from 60deg, rgba(75, 184, 255, 0.6), rgba(255, 184, 75, 0.65), rgba(255, 75, 255, 0.6), rgba(75, 184, 255, 0.6));
+  animation-duration: 80s;
+}
+
+.orb--three {
+  top: 40%;
+  left: 50%;
+  width: 60vmax;
+  height: 60vmax;
+  transform: translate(-50%, -50%);
+  background: conic-gradient(from 120deg, rgba(255, 184, 75, 0.6), rgba(255, 75, 255, 0.6), rgba(75, 184, 255, 0.6), rgba(255, 184, 75, 0.6));
+  animation-duration: 100s;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg) scale(1); }
+  to   { transform: rotate(360deg) scale(1.05); }
+}
+
+/* Fine grid overlay */
+.grid {
+  position: absolute;
+  inset: -20%;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 120px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 120px);
+  transform: rotate(0deg);
+  animation: grid-rotate 140s linear infinite;
+  mix-blend-mode: soft-light;
+}
+
+@keyframes grid-rotate {
+  from { transform: rotate(0deg) scale(1); }
+  to   { transform: rotate(360deg) scale(1.08); }
+}
+
+/* Gentle center glow behind text */
+.glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(800px 600px at 50% 50%, rgba(255, 255, 255, 0.12), transparent 70%);
+  filter: blur(10px);
+  mix-blend-mode: screen;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .orb, .grid { animation: none; }
+} 
